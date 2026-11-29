@@ -3891,7 +3891,8 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 /* Apps section (app blocks such as the Collabs application form) */
 .sec--apps.sec--flush { padding-block: 0; }
 /* Shopify Collabs application block: match the site (logo not cropped, teal pill button, no empty sections) */
-.sec--apps .collabs-page .collabs-page__header-logo { width: auto; height: auto; max-width: 220px; max-height: 64px; object-fit: contain; border-radius: 0; }
+/* The Collabs app's logo upload is a cropped square (shows "ORTIF"); the site header already shows the logo */
+.sec--apps .collabs-page .collabs-page__header-logo { display: none; }
 .sec--apps .collabs-page h1, .sec--apps .collabs-page h2 { font-family: var(--serif, "Open Sans", sans-serif); font-weight: 800; letter-spacing: -.02em; color: #0b1c29; }
 .sec--apps .collabs-page .collabs-page__cta-main { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 40px; border-radius: 999px; background: #00aba3; color: #0b1c29; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; box-shadow: 0 16px 30px -18px rgba(0, 171, 163, .8); transition: transform .2s, background .2s; }
 .sec--apps .collabs-page .collabs-page__cta-main:hover { background: #00968f; transform: translateY(-1px); }
