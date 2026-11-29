@@ -3923,3 +3923,15 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .sec--apps { padding-bottom: clamp(24px, 3vw, 40px); }
 .sec--apps .collabs-page, .sec--apps .collabs-page__main, .sec--apps .collabs-page__images { margin-bottom: 0; padding-bottom: 0; }
 .cc { padding-top: clamp(44px, 5vw, 72px); }
+.cc__num { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--rule); background: #fff; font: inherit; font-size: 22px; font-weight: 800; color: var(--ink); }
+.cc__num:focus { outline: none; border-color: #00aba3; box-shadow: 0 0 0 3px rgba(0, 171, 163, .18); }
+/* Creator bonuses and the offer creators share */
+.ccp { padding-top: clamp(44px, 5vw, 72px); }
+.ccp .p-tiers > div { display: flex; flex-direction: column; }
+.ccp__bonus { margin-top: auto !important; padding-top: 14px; font-weight: 800; }
+.ccp__bonus span { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #eaa53c; color: #0b1c29; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; vertical-align: 2px; }
+.ccp__note { margin: 16px 0 0; font-size: 13px; color: var(--ink-2); }
+.ccp__offer { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(44px, 5vw, 72px); border-top: 1px solid var(--rule); }
+.ccp__offer .lede { margin-top: 14px; }
+.ccp__steps { margin: 0; max-width: none; }
+@media (max-width: 860px) { .ccp__offer { grid-template-columns: minmax(0, 1fr); } }

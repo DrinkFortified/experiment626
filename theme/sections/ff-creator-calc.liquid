@@ -22,8 +22,8 @@
           </div>
         </div>
 
-        <div class="opt"><div class="opt__label"><label for="{{ sid }}-f">Followers</label><output class="num" data-cc-fo>10,000</output></div>
-          <input class="cc__range" id="{{ sid }}-f" type="range" min="1000" max="500000" step="500" value="10000" data-cc-f>
+        <div class="opt"><div class="opt__label"><label for="{{ sid }}-f">Your followers</label></div>
+          <input class="cc__num num" id="{{ sid }}-f" type="text" inputmode="numeric" autocomplete="off" value="10,000" placeholder="e.g. 25,000" data-cc-f>
         </div>
 
         <details class="cc__adv">
@@ -67,7 +67,6 @@
   var n1 = function (n) { return n < 10 ? (Math.round(n * 10) / 10).toString() : Math.round(n).toLocaleString('en-US'); };
   function draw() {
     var engaged = st.f * st.e / 100 * st.p, taps = engaged * click, orders = taps * conv, per = aov * comm, mo = orders * per;
-    q('[data-cc-fo]').textContent = st.f.toLocaleString('en-US');
     q('[data-cc-eo]').textContent = st.e.toFixed(1) + '%';
     q('[data-cc-r1]').textContent = n1(engaged); q('[data-cc-r2]').textContent = n1(taps); q('[data-cc-r3]').textContent = n1(orders);
     q('[data-cc-r4]').textContent = '$' + per.toFixed(2);
@@ -76,7 +75,13 @@
   }
   function seg(sel, fn) { var g = q(sel); g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fn(b); draw(); }); }
   seg('[data-cc-plat]', function (b) { st.e = +b.dataset.eng; q('[data-cc-e]').value = st.e; });
-  q('[data-cc-f]').addEventListener('input', function () { st.f = +this.value; draw(); });
+  var fi = q('[data-cc-f]');
+  fi.addEventListener('input', function () {
+    var digits = this.value.replace(/[^0-9]/g, '').slice(0, 10), pos = this.value.length - this.selectionStart;
+    st.f = +digits || 0; this.value = digits ? st.f.toLocaleString('en-US') : '';
+    var np = Math.max(0, this.value.length - pos); try { this.setSelectionRange(np, np); } catch (e) {}
+    draw();
+  });
   q('[data-cc-e]').addEventListener('input', function () { st.e = +this.value; draw(); });
   draw();
 })();
