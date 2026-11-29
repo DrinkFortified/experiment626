@@ -3914,3 +3914,8 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .cc__how p { margin: 8px 0 0; line-height: 1.5; }
 .cc__fine { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 @media (max-width: 860px) { .cc__grid { grid-template-columns: minmax(0, 1fr); } .cc__receipt { position: static; } }
+.cc__adv { border-top: 1px solid var(--rule); padding-top: 14px; }
+.cc__adv summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 700; color: var(--teal-aa, #00756f); }
+.cc__adv summary::-webkit-details-marker { display: none; }
+.cc__adv summary .num { color: var(--ink); font-weight: 800; }
+.cc__adv[open] .opt { margin-top: 14px; }
