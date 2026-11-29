@@ -149,7 +149,15 @@
   }
 
   // ---------- Quick buy in an empty cart: formula, flavor, packs, plan, plus one-time creatine ----------
-  var QB = FF.quick || null, qb = { p: 0, v: 0, n: 2, plan: "sub" };
+  // Default box: Everyday, Salty Watermelon, 3 packs, Every 3 months (falls back if a product or plan is missing).
+  var QB = FF.quick || null, qb = { p: 0, v: 0, n: 3, plan: "q3" };
+  if (QB && QB.products && QB.products.length) {
+    var qbP = 0; QB.products.forEach(function (pp, i) { if (/everyday/i.test(pp.label)) qbP = i; });
+    qb.p = qbP;
+    var qbV = 0; QB.products[qbP].variants.forEach(function (vv, i) { if (/watermelon/i.test(vv.title) && vv.available) qbV = i; });
+    qb.v = qbV;
+    if (!QB.products[qbP].quarterly) qb.plan = QB.products[qbP].monthly ? "sub" : "otp";
+  }
   function qbUnit(v, prod, plan, n) {
     if (plan === "otp") return n >= 2 ? Math.round(v.price * .85) : v.price;
     if (plan === "sub" && FF.volumeTiers) return Math.round(v.price * (n >= 2 ? .85 : .9));
