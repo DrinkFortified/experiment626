@@ -1,0 +1,22 @@
+{%- comment -%}
+  General-purpose app section: renders app blocks (Shopify Collabs form, Forms, etc.) added in the theme editor.
+{%- endcomment -%}
+<section class="sec sec--apps{% unless section.settings.include_margins %} sec--flush{% endunless %}">
+  <div class="wrap">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "include_margins", "default": true, "label": "Use the theme's section spacing" }
+  ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Apps" } ]
+}
+{% endschema %}

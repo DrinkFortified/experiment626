@@ -3888,3 +3888,5 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .numbers .hl-row { container-type: inline-size; }
 .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .numbers dd { font-size: min(28px, 17cqi); }
+/* Apps section (app blocks such as the Collabs application form) */
+.sec--apps.sec--flush { padding-block: 0; }
