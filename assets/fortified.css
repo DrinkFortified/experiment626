@@ -3899,3 +3899,18 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .sec--apps .collabs-page .collabs-page__cta-login-link { color: #00756f; font-weight: 700; }
 .sec--apps .collabs-page .collabs-page__images img { border-radius: 20px; background: #f4f6f5; clip-path: inset(3% 0 0 0 round 20px); }
 .sec--apps .collabs-page .collabs-page__partnership:not(:has(li)) { display: none; }
+/* Creator earnings estimate (Collabs page): product-page parts, two columns */
+.cc { border-top: 1px solid var(--rule); }
+.cc__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.cc__form { margin-top: 32px; display: grid; gap: 22px; max-width: 520px; }
+.cc__form .opt__label output { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.cc__range { width: 100%; accent-color: #00aba3; height: 28px; margin: 0; }
+.cc__hint { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); }
+.cc__receipt { position: sticky; top: calc(var(--head, 72px) + 20px); }
+.cc__yr { margin: 10px 0 18px; font-size: 14px; color: var(--ink-2); }
+.cc__yr b { color: var(--ink); }
+.cc__how { margin-top: 16px; font-size: 13px; color: var(--ink-2); }
+.cc__how summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.cc__how p { margin: 8px 0 0; line-height: 1.5; }
+.cc__fine { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 860px) { .cc__grid { grid-template-columns: minmax(0, 1fr); } .cc__receipt { position: static; } }

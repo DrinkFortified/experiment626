@@ -23,9 +23,16 @@
         "f6891820-3bf6-4f20-813c-5cb18b6b1acc"
       ],
       "settings": {}
+    },
+    "creator_calc": {
+      "type": "ff-creator-calc",
+      "settings": {
+        "apply_url": "https://api.collabs.shopify.com/creator/signup/community_application/67bf4f04523988be?origin=THEME_EXTENSION"
+      }
     }
   },
   "order": [
-    "collabs"
+    "collabs",
+    "creator_calc"
   ]
 }
