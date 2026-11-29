@@ -21,6 +21,7 @@
         {%- else -%}
           <li><a href="/products/everyday">Everyday</a></li><li><a href="/products/energy">Energy</a></li><li><a href="/pages/ingredients">Ingredients</a></li>
         {%- endif -%}
+        {%- if section.settings.creator_url != blank -%}<li><a href="{{ section.settings.creator_url }}">{{ section.settings.creator_label }}</a></li>{%- endif -%}
       </ul></div>
       <div><h2 class="foot__h">Help</h2><ul>
         <li><a href="/pages/help">FAQ</a></li>
@@ -42,6 +43,8 @@
   "name": "Footer",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Site menu", "default": "footer" },
+    { "type": "text", "id": "creator_label", "label": "Creator program link label", "default": "Creator program" },
+    { "type": "text", "id": "creator_url", "label": "Creator program link (page address)", "default": "/pages/collab" },
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "For people who read the label, and expect it to tell the truth. No Mumbo Jumbo." },
     { "type": "text", "id": "legal", "label": "Legal line", "default": "Nutrition Facts and ingredients are shown as printed on each pouch." },
     { "type": "textarea", "id": "dshea", "label": "FDA (DSHEA) disclaimer", "default": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease." }
