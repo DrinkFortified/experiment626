@@ -45,18 +45,18 @@
         "tier_2": {
           "type": "tier",
           "settings": {
-            "big": "25%",
+            "big": "$150",
             "title": "25+ orders a month",
-            "text": "Commission on every order that month.",
-            "bonus": "$150 at 25 orders"
+            "text": "Cash bonus on top of your commission.",
+            "bonus": ""
           }
         },
         "tier_3": {
           "type": "tier",
           "settings": {
-            "big": "30%",
+            "big": "Top tier",
             "title": "50+ orders a month",
-            "text": "Commission on every order that month.",
+            "text": "Top-tier commissions on every order that month.",
             "bonus": "$400 at 50 orders"
           }
         }
