@@ -15,19 +15,45 @@
         "f6891820-3bf6-4f20-813c-5cb18b6b1acc": {
           "type": "shopify://apps/collabs/blocks/application-page/54758706-9f25-4fa9-a553-64720a4c998b",
           "settings": {
-            "heading": "Join the FORTIFIED community"
+            "heading": "Join the FORTIFIED community",
+            "show_square_logo": true,
+            "show_partnership_info": true,
+            "button_text": "Apply now",
+            "number_of_images": "4",
+            "logo_position": "above",
+            "corner_style": "square",
+            "button_background_color": "#000000",
+            "button_label_color": "#ffffff",
+            "link_color": "#2c6ecb"
           }
         }
       },
       "block_order": [
         "f6891820-3bf6-4f20-813c-5cb18b6b1acc"
       ],
-      "settings": {}
+      "settings": {
+        "include_margins": false
+      }
     },
     "creator_calc": {
       "type": "ff-creator-calc",
       "settings": {
-        "apply_url": "https://api.collabs.shopify.com/creator/signup/community_application/67bf4f04523988be?origin=THEME_EXTENSION"
+        "eyebrow": "Creator program",
+        "heading": "See what you",
+        "heading_accent": "could earn.",
+        "text": "Your followers get 25% off with your code, and you earn a commission on every order. Pick your platform and followers for an estimate.",
+        "commission_pct": 20,
+        "aov": 106,
+        "click_pct": 2,
+        "conv_pct": 3,
+        "conv_lo_pct": 1.5,
+        "conv_hi_pct": 5,
+        "eng_ig": 3,
+        "eng_tt": 5,
+        "posts": 4,
+        "cta": "Apply now",
+        "apply_url": "https://api.collabs.shopify.com/creator/signup/community_application/67bf4f04523988be?origin=THEME_EXTENSION",
+        "disclaimer": "An illustration, not a promise or a typical result. Most creators earn less. Earnings depend on your audience, content and effort. Commission terms are set in the program agreement."
       }
     },
     "creator_perks": {
@@ -39,7 +65,8 @@
             "big": "20%",
             "title": "Starter",
             "text": "Commission on every order.",
-            "bonus": "$50 at 10 orders a month"
+            "bonus": "$50 at 10 orders a month",
+            "perk": ""
           }
         },
         "tier_3": {
@@ -48,7 +75,7 @@
             "big": "Top tier",
             "title": "50+ orders a month",
             "text": "Top-tier commissions on every order that month.",
-            "bonus": "Higher cash bonuses when you cross 50 orders per month",
+            "bonus": "$400 at 50 orders",
             "perk": "Free FORTIFIED merch"
           }
         }
@@ -57,7 +84,17 @@
         "tier_1",
         "tier_3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "Earn more",
+        "heading_accent": "as you grow.",
+        "text": "Earn a cash bonus at each milestone, and unlock top-tier commissions at 50+ orders a month.",
+        "tiers_note": "Orders counted per calendar month. Tiers and bonuses are set in the program agreement and can change.",
+        "offer_eyebrow": "What you share",
+        "offer_heading": "Free creatine,",
+        "offer_accent": "every delivery.",
+        "offer_text": "Your followers subscribe to 3 or more packs and a pouch of creatine ships free with every delivery, for as long as they stay subscribed.",
+        "creatine_handle": "creatine-v2"
+      }
     }
   },
   "order": [
