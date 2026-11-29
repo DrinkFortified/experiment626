@@ -3939,3 +3939,4 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .reveal-on .sec--apps [data-reveal], .reveal-on .cc [data-reveal], .reveal-on .ccp [data-reveal] { opacity: 1; transform: none; transition: none; }
 .ccp .p-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 700px) { .ccp .p-tiers { grid-template-columns: minmax(0, 1fr); } }
+.ccp__bonus + .ccp__perk { margin-top: 8px !important; padding-top: 0; }

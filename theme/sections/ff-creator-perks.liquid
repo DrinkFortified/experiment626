@@ -17,6 +17,7 @@
           <b>{{ block.settings.title }}</b>
           <p>{{ block.settings.text }}</p>
           {%- if block.settings.bonus != blank -%}<p class="ccp__bonus"><span>Bonus</span> {{ block.settings.bonus }}</p>{%- endif -%}
+          {%- if block.settings.perk != blank -%}<p class="ccp__bonus ccp__perk"><span>Perk</span> {{ block.settings.perk }}</p>{%- endif -%}
         </div>
       {%- endfor -%}
     </div>
@@ -60,7 +61,8 @@
         { "type": "text", "id": "big", "label": "Big number (commission)", "default": "20%" },
         { "type": "text", "id": "title", "label": "Tier name", "default": "Starter" },
         { "type": "text", "id": "text", "label": "Line", "default": "Commission on every order." },
-        { "type": "text", "id": "bonus", "label": "Cash bonus", "default": "$50 at 10 orders a month" }
+        { "type": "text", "id": "bonus", "label": "Cash bonus", "default": "$50 at 10 orders a month" },
+        { "type": "text", "id": "perk", "label": "Extra perk (optional)" }
       ]
     }
   ],
