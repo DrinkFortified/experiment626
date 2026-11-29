@@ -1,0 +1,69 @@
+{%- comment -%}
+  Collabs page: performance bonus tiers (same cards as the pricing tiers) and the free creatine offer
+  creators share (same step cards as the free creatine section). Tier numbers are editable blocks.
+{%- endcomment -%}
+{%- liquid
+  assign st = section.settings
+  assign cr = all_products[st.creatine_handle]
+  assign cr_price = cr.price | default: 2950
+-%}
+<section class="sec ccp" aria-labelledby="ccp-h-{{ section.id }}">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ccp-h-{{ section.id }}" class="display d2">{{ st.heading }} <em>{{ st.heading_accent }}</em></h2>{%- if st.text != blank -%}<p>{{ st.text }}</p>{%- endif -%}</div>
+    <div class="p-tiers">
+      {%- for block in section.blocks -%}
+        <div class="{% if forloop.last %}is-best{% endif %}" {{ block.shopify_attributes }}>
+          <div class="p-tiers__pct num">{{ block.settings.big }}</div>
+          <b>{{ block.settings.title }}</b>
+          <p>{{ block.settings.text }}</p>
+          {%- if block.settings.bonus != blank -%}<p class="ccp__bonus"><span>Bonus</span> {{ block.settings.bonus }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if st.tiers_note != blank -%}<p class="ccp__note">{{ st.tiers_note }}</p>{%- endif -%}
+
+    <div class="ccp__offer">
+      <div class="ccp__offer-copy">
+        {%- if st.offer_eyebrow != blank -%}<p class="iph__eye">{{ st.offer_eyebrow }}</p>{%- endif -%}
+        <h3 class="display d3">{{ st.offer_heading }} <em>{{ st.offer_accent }}</em></h3>
+        {%- if st.offer_text != blank -%}<p class="lede">{{ st.offer_text }}</p>{%- endif -%}
+      </div>
+      <ol class="cof__steps ccp__steps">
+        <li style="--i:0"><b>3+ packs</b><span>Any mix of Everyday and Energy, any flavor.</span></li>
+        <li style="--i:1"><b>Subscribe</b><span>Monthly or Every 3 months. Skip or cancel online.</span></li>
+        <li class="cof__step--free" style="--i:2"><b>Creatine, free</b><span><s class="num">{{ cr_price | money_without_trailing_zeros }}</s> <b>FREE</b> pouch with every delivery.</span><img class="cof__step-img" src="{{ 'ff-creatine-cutout.webp' | asset_url }}" alt="" width="721" height="900" loading="lazy"></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Creator bonuses and offer",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Earn more" },
+    { "type": "text", "id": "heading_accent", "label": "Heading accent", "default": "as you grow." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Your commission goes up as your orders do, and you earn a cash bonus at each milestone." },
+    { "type": "text", "id": "tiers_note", "label": "Note under the tiers", "default": "Orders counted per calendar month. Tiers and bonuses are set in the program agreement and can change." },
+    { "type": "header", "content": "Offer your followers get" },
+    { "type": "text", "id": "offer_eyebrow", "label": "Eyebrow", "default": "What you share" },
+    { "type": "text", "id": "offer_heading", "label": "Heading", "default": "Free creatine," },
+    { "type": "text", "id": "offer_accent", "label": "Heading accent", "default": "every delivery." },
+    { "type": "textarea", "id": "offer_text", "label": "Text", "default": "Your followers subscribe to 3 or more packs and a pouch of creatine ships free with every delivery, for as long as they stay subscribed." },
+    { "type": "text", "id": "creatine_handle", "label": "Creatine product handle", "default": "creatine-v2" }
+  ],
+  "blocks": [
+    {
+      "type": "tier", "name": "Tier",
+      "settings": [
+        { "type": "text", "id": "big", "label": "Big number (commission)", "default": "20%" },
+        { "type": "text", "id": "title", "label": "Tier name", "default": "Starter" },
+        { "type": "text", "id": "text", "label": "Line", "default": "Commission on every order." },
+        { "type": "text", "id": "bonus", "label": "Cash bonus", "default": "$50 at 10 orders a month" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Creator bonuses and offer", "blocks": [ { "type": "tier" } ] } ]
+}
+{% endschema %}

@@ -29,10 +29,49 @@
       "settings": {
         "apply_url": "https://api.collabs.shopify.com/creator/signup/community_application/67bf4f04523988be?origin=THEME_EXTENSION"
       }
+    },
+    "creator_perks": {
+      "type": "ff-creator-perks",
+      "blocks": {
+        "tier_1": {
+          "type": "tier",
+          "settings": {
+            "big": "20%",
+            "title": "Starter",
+            "text": "Commission on every order.",
+            "bonus": "$50 at 10 orders a month"
+          }
+        },
+        "tier_2": {
+          "type": "tier",
+          "settings": {
+            "big": "25%",
+            "title": "25+ orders a month",
+            "text": "Commission on every order that month.",
+            "bonus": "$150 at 25 orders"
+          }
+        },
+        "tier_3": {
+          "type": "tier",
+          "settings": {
+            "big": "30%",
+            "title": "50+ orders a month",
+            "text": "Commission on every order that month.",
+            "bonus": "$400 at 50 orders"
+          }
+        }
+      },
+      "block_order": [
+        "tier_1",
+        "tier_2",
+        "tier_3"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "collabs",
-    "creator_calc"
+    "creator_calc",
+    "creator_perks"
   ]
 }
