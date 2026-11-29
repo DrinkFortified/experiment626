@@ -42,15 +42,6 @@
             "bonus": "$50 at 10 orders a month"
           }
         },
-        "tier_2": {
-          "type": "tier",
-          "settings": {
-            "big": "$150",
-            "title": "25+ orders a month",
-            "text": "Cash bonus on top of your commission.",
-            "bonus": ""
-          }
-        },
         "tier_3": {
           "type": "tier",
           "settings": {
@@ -63,7 +54,6 @@
       },
       "block_order": [
         "tier_1",
-        "tier_2",
         "tier_3"
       ],
       "settings": {}
