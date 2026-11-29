@@ -3940,3 +3940,7 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .ccp .p-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 700px) { .ccp .p-tiers { grid-template-columns: minmax(0, 1fr); } }
 .ccp__bonus + .ccp__perk { margin-top: 8px !important; padding-top: 0; }
+/* Creator bonus cards: readable text on the dark Top tier card, same rounded corners on every card */
+.ccp .p-tiers > div { border-radius: 22px !important; }
+.ccp .p-tiers > div.is-best, .ccp .p-tiers > div.is-best p, .ccp .p-tiers > div.is-best b { color: #fff; }
+.ccp .p-tiers > div:not(.is-best) p, .ccp .p-tiers > div:not(.is-best) b { color: var(--ink); }
