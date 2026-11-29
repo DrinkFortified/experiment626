@@ -3944,3 +3944,5 @@ section[aria-labelledby="pr-h"] .display em { color: #fff; }
 .ccp .p-tiers > div { border-radius: 22px !important; }
 .ccp .p-tiers > div.is-best, .ccp .p-tiers > div.is-best p, .ccp .p-tiers > div.is-best b { color: #fff; }
 .ccp .p-tiers > div:not(.is-best) p, .ccp .p-tiers > div:not(.is-best) b { color: var(--ink); }
+/* Collabs page: FORTIFIED shield above "Join the FORTIFIED community" */
+.sec--apps .collabs-page__header::before { content: ""; display: block; width: 60px; height: 60px; margin: 0 auto 20px; background: url("ff-shield.png") center / contain no-repeat; }
