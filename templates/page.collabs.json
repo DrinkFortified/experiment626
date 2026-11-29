@@ -1,0 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collabs": {
+      "type": "apps",
+      "blocks": {
+        "f6891820-3bf6-4f20-813c-5cb18b6b1acc": {
+          "type": "shopify://apps/collabs/blocks/application-page/54758706-9f25-4fa9-a553-64720a4c998b",
+          "settings": {
+            "heading": "Join the FORTIFIED community"
+          }
+        }
+      },
+      "block_order": [
+        "f6891820-3bf6-4f20-813c-5cb18b6b1acc"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "collabs"
+  ]
+}
