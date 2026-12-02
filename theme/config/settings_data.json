@@ -14,7 +14,7 @@
     "creatine_auto": true,
     "creatine_upsell": true,
     "creatine_upsell_pct": 50,
-    "volume_tiers": true,
+    "volume_tiers": false,
     "content_for_index": [],
     "blocks": {
       "3138269044488530766": {
