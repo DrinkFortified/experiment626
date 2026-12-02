@@ -160,7 +160,7 @@
     if (!QB.products[qbP].quarterly) qb.plan = QB.products[qbP].monthly ? "sub" : "otp";
   }
   function qbUnit(v, prod, plan, n) {
-    if (plan === "otp") return n >= 2 ? Math.round(v.price * .85) : v.price;
+    if (plan === "otp") return v.price;
     if (plan === "sub" && FF.volumeTiers) return Math.round(v.price * (n >= 2 ? .85 : .9));
     var id = plan === "q3" ? prod.quarterly : prod.monthly;
     return id && v.plans[String(id)] != null ? v.plans[String(id)] : v.price;
@@ -177,7 +177,7 @@
     if (qb.plan === "q3" && n < Q3MIN) qb.plan = "sub";
     h += '<div><p class="qb__label">Purchase</p><div class="qb__plans">' + plans.map(function (x) { var lock = x[0] === "q3" && n < Q3MIN; return '<button type="button" class="qb__plan' + (lock ? ' is-min' : '') + '" data-qb-plan="' + x[0] + '" aria-pressed="' + (x[0] === qb.plan) + '">' + x[1] + '<small>' + (lock ? Q3MIN + '+ packs' : money(qbUnit(v, prod, x[0], n) * n)) + '</small></button>'; }).join("") + '</div></div>';
     var cre = n >= (FF.creatineAt || 3) && qb.plan !== "otp";
-    h += '<p class="qb__note">' + (qb.plan === "otp" ? (n >= 2 ? "15% off and Free Shipping on 2+ packs." : "Shipping $5.99, free from 2 packs.") : (cre ? "Free Shipping, plus free creatine with every delivery." : "Free Shipping. Free creatine from 3 packs.")) + ' Cancel at any time.</p>';
+    h += '<p class="qb__note">' + (qb.plan === "otp" ? (n >= 2 ? "Free Shipping on 2+ packs." : "Shipping $5.99, free from 2 packs.") : (cre ? "Free Shipping, plus free creatine with every delivery." : "Free Shipping. Free creatine from 3 packs.")) + ' Cancel at any time.</p>';
     if (/energy/i.test(prod.label)) h += '<p class="qb__fine"><b>Contains caffeine.</b> Consult your healthcare professional before use, especially if you are pregnant, nursing, taking medication, have a medical condition, or are sensitive to caffeine. Not recommended for children.</p>';
     h += '<button type="button" class="btn btn--money btn--block" data-qb-add>Add ' + n + (n === 1 ? " pack" : " packs") + ' · ' + money(qbUnit(v, prod, qb.plan, n) * n) + '</button>';
     if (QB.creatine) h += '<div class="qb__cr">' + (QB.creatine.img ? '<img src="' + esc(QB.creatine.img) + '" alt="" loading="lazy">' : "<span></span>") + '<div><b>Creatine Monohydrate</b><small>One-time pouch, 45 servings · ' + money(QB.creatine.price) + '</small></div><button type="button" class="btn btn--ghost" data-qb-cr>Add</button></div>';
@@ -552,7 +552,7 @@
     $$("[data-fq]", pd).forEach(function (row) { st.q[row.dataset.fq] = +$("input", row).value || 0; });
     var total = function () { return Object.keys(st.q).reduce(function (a, k) { return a + st.q[k]; }, 0); };
     var tierRate = function (n) { return n >= 2 ? 0.15 : 0.10; };
-    var OTP_MULTI = 0.15, SHIP_OTP = 599;
+    var OTP_MULTI = 0, SHIP_OTP = 599;
 
     // Unit price in cents for a variant on a plan, from Shopify's selling plan allocations.
     // Each variant carries its own product's plan ids, so Everyday and Energy can share one order.
