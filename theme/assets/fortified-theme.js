@@ -1,3 +1,4 @@
+/* FORTIFIED theme script. */
 /* Fortified theme: header, cart drawer (Shopify Ajax Cart API), product buy box
    wired to real variants and Loop selling plans, scroll reveal. No dependencies. */
 (function () {
