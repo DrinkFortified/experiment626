@@ -79,7 +79,10 @@
   function lineProps(it) { return it.properties || {}; }
   function isCreatine(it) { return !!CR && +it.variant_id === +CR.id && (!!lineProps(it)._ff_gift || !!it.selling_plan_allocation); }
   // 2nd creatine bag: offered on Every 3 months while the free bag is quarterly, max 1.
-  function isUpsell(it) { return !!UP && +it.variant_id === +UP.id && (!!lineProps(it)._ff_upsell || (!!it.selling_plan_allocation && String(it.selling_plan_allocation.selling_plan.id) === String(UP.plan))); }
+  function upPlans() { return UP ? [UP.plan, UP.quarterly, UP.monthly].filter(Boolean).map(String) : []; }
+  function isUpsell(it) { return !!UP && +it.variant_id === +UP.id && (!!lineProps(it)._ff_upsell || (!!it.selling_plan_allocation && upPlans().indexOf(String(it.selling_plan_allocation.selling_plan.id)) > -1)); }
+  // The 2nd bag ships on the same schedule as the packs: Monthly or Every 3 months.
+  function upPlanFor(plan) { return !UP ? null : plan === "quarterly" ? (UP.quarterly || UP.plan || null) : (UP.monthly || null); }
   function quarterlyFree(cart) {
     return (cart.items || []).some(function (it) { return isCreatine(it) && it.selling_plan_allocation && String(it.selling_plan_allocation.selling_plan.id) === String(CR.quarterly); });
   }
@@ -97,6 +100,34 @@
   }
   function getCart() { return fetch(FF.routes.cart, { headers: { Accept: "application/json" } }).then(function (r) { return r.json(); }); }
   // Returns a promise of the (possibly updated) cart and whether it changed.
+  // ---------- Monthly packs: prompt to switch to Every 3 months (10% more off) ----------
+  function q3Lines(cart) {
+    return (cart.items || []).filter(function (it) {
+      if (!it.selling_plan_allocation || isCreatine(it) || isUpsell(it)) return false;
+      if (/90|3 month|quarter/i.test(it.selling_plan_allocation.selling_plan.name)) return false;
+      var f = cvFind(it.variant_id); return !!(f && f.prod.quarterly && f.v.plans && f.v.plans[String(f.prod.quarterly)] != null);
+    });
+  }
+  function q3PromptHtml(cart) {
+    var ls = q3Lines(cart); if (!ls.length) return "";
+    var n = ls.reduce(function (a, it) { return a + it.quantity; }, 0);
+    if (n < Q3MIN) return "";
+    var now = 0, then = 0;
+    ls.forEach(function (it) { var f = cvFind(it.variant_id); now += it.selling_plan_allocation.price * it.quantity; then += f.v.plans[String(f.prod.quarterly)] * it.quantity; });
+    if (!(now > then)) return "";
+    return '<div class="upsell upsell--q3"><div><b>Switch to Every 3 months, 10% more off</b><small>' + money(then) + ' per delivery instead of ' + money(now) + '. Ships every 90 days. Renews every 90 days until you cancel. Skip or cancel online anytime.</small></div>' +
+      '<button type="button" class="btn btn--ghost upsell__btn" data-q3-switch>Switch &middot; save ' + money(now - then) + '</button></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-q3-switch]"); if (!b) return;
+    b.disabled = true; b.textContent = "Switching\u2026";
+    getCart().then(function (c) {
+      var p = Promise.resolve();
+      q3Lines(c).forEach(function (it) { var f = cvFind(it.variant_id); p = p.then(function () { return post(FF.routes.cartChange, { id: it.key, quantity: it.quantity, selling_plan: +f.prod.quarterly }); }); });
+      return p;
+    }).then(getCart).then(settle).then(function () { toast("Switched to Every 3 months."); if (document.querySelector("[data-cart-page]")) location.reload(); })
+      .catch(function () { toast("Could not switch. Try again."); refreshCart(); });
+  });
   // One sync at a time: two page-load paths (and fast clicks) used to both add the gift.
   var syncQ = Promise.resolve(), syncDirty = false;
   function syncCreatine(cart) {
@@ -131,21 +162,27 @@
     var lines = (cart.items || []).filter(isCreatine);
     var ok = want && lines.length === 1 && lines[0].quantity === 1 &&
       String(lines[0].selling_plan_allocation ? lines[0].selling_plan_allocation.selling_plan.id : "") === String(planId || "");
-    var upAllowed = want && s.plan === "quarterly" && !!CR.quarterly;
-    var ups = (cart.items || []).filter(isUpsell), upFix = {};
-    ups.forEach(function (l, i) { var q = upAllowed && i === 0 ? 1 : 0; if (l.quantity !== q) upFix[l.key] = q; });
+    var upPlan = want ? upPlanFor(s.plan) : null, upAllowed = !!upPlan;
+    var ups = (cart.items || []).filter(isUpsell), upFix = {}, upReAdd = false;
+    ups.forEach(function (l, i) {
+      var q = upAllowed && i === 0 ? 1 : 0;
+      // On the wrong schedule (packs switched plan): take it out and add it back on the right one.
+      if (q && l.selling_plan_allocation && String(l.selling_plan_allocation.selling_plan.id) !== String(upPlan)) { q = 0; upReAdd = true; }
+      if (l.quantity !== q) upFix[l.key] = q;
+    });
     var upDirty = Object.keys(upFix).length > 0;
     if (((!want && !lines.length) || ok) && !upDirty) return Promise.resolve({ cart: cart, changed: false });
     var onlyUp = ok || (!want && !lines.length), updates = upFix;
     if (!ok) lines.forEach(function (l) { updates[l.key] = 0; });
     else want = false; // creatine already right; only the 2nd bag changed
     var chain = Object.keys(updates).length ? post(FF.routes.cartUpdate || "/cart/update.js", { updates: updates }) : Promise.resolve();
+    if (upReAdd) chain = chain.then(function () { return post(FF.routes.cartAdd, { items: [{ id: +UP.id, quantity: 1, selling_plan: +upPlan, properties: { _ff_upsell: "creatine-2nd-bag" } }] }); });
     if (want) chain = chain.then(function () {
       var it = { id: +CR.id, quantity: 1, properties: { _ff_gift: "creatine" } };
       if (planId) it.selling_plan = +planId;
       return post(FF.routes.cartAdd, { items: [it] });
     });
-    return chain.then(getCart).then(function (c) { return { cart: c, changed: true, added: want, upOnly: onlyUp }; })
+    return chain.then(getCart).then(function (c) { return { cart: c, changed: true, added: want, upOnly: onlyUp && !upReAdd, upMoved: upReAdd }; })
       .catch(function () { return getCart().then(function (c) { return { cart: c, changed: false }; }); });
   }
 
@@ -468,7 +505,7 @@
       if (isUpsell(it)) {
         var uimg = it.image ? '<img src="' + esc(it.image + (it.image.indexOf('?') > -1 ? '&' : '?') + 'width=160') + '" alt="" loading="lazy">' : "";
         var ustrike = it.original_line_price > it.final_line_price ? "<s>" + money(it.original_line_price) + "</s>" : "";
-        return '<div class="cart-line cart-line--gift" data-line="' + (i + 1) + '"><div class="pack">' + uimg + '</div><div><b>2nd creatine bag</b><small>Every 3 months \u00b7 ' + UP.pct + '% off</small><br><button type="button" class="linkish" data-dec aria-label="Remove 2nd creatine bag">Remove</button><output hidden>1</output></div><div class="cart-line__price">' + ustrike + money(it.final_line_price) + '</div></div>';
+        return '<div class="cart-line cart-line--gift" data-line="' + (i + 1) + '"><div class="pack">' + uimg + '</div><div><b>2nd creatine bag</b><small>' + esc(it.selling_plan_allocation ? planLabel(it.selling_plan_allocation.selling_plan.name) : "Every delivery") + ' \u00b7 ' + UP.pct + '% off</small><br><button type="button" class="linkish" data-dec aria-label="Remove 2nd creatine bag">Remove</button><output hidden>1</output></div><div class="cart-line__price">' + ustrike + money(it.final_line_price) + '</div></div>';
       }
       var plan = it.selling_plan_allocation ? planLabel(it.selling_plan_allocation.selling_plan.name) : "One-time";
       var img = it.image ? '<img src="' + esc(it.image + (it.image.indexOf('?') > -1 ? '&' : '?') + 'width=160') + '" alt="" loading="lazy">' : "";
@@ -480,11 +517,14 @@
         '<div class="cart-line__price">' + strike + money(it.final_line_price) + (lsave > 0 ? '<span class="save-tag">You save ' + money(lsave) + '</span>' : '') + '</div></div>';
     }).join("");
     var offer = "";
-    if (UP && quarterlyFree(cart) && !(cart.items || []).some(isUpsell)) {
+    var sc = subCount(cart);
+    if (UP && (cart.items || []).some(isCreatine) && upPlanFor(sc.plan) && !(cart.items || []).some(isUpsell)) {
       var was = UP.price, now = Math.round(UP.price * (100 - UP.pct) / 100);
-      offer = '<div class="upsell"><div><b>Add a 2nd creatine bag, ' + UP.pct + '% off</b><small>One pouch is 45 servings. A 2nd bag covers your full 90 days, every 3 months.</small></div>' +
+      var why = sc.plan === "quarterly" ? "One pouch is 45 servings. A 2nd bag covers your full 90 days, every 3 months." : "Double up on creatine: a 2nd pouch at " + UP.pct + "% off with every delivery.";
+      offer = '<div class="upsell"><div><b>Add a 2nd creatine bag, ' + UP.pct + '% off</b><small>' + why + '</small></div>' +
         '<button type="button" class="btn btn--ghost upsell__btn" data-upsell-add>Add <s>' + money(was) + '</s> ' + money(now) + '</button></div>';
     }
+    offer = q3PromptHtml(cart) + offer;
     var rows = "";
     if (sv.total > 0) {
       rows += '<div class="total-row total-row--before"><span>Before savings</span><span><s>' + money(sv.before) + '</s></span></div>';
@@ -509,7 +549,7 @@
     return syncCreatine(cart).then(function (r) {
       var had = (cart.items || []).some(isCreatine);
       if (r.q3fixed) toast("Every 3 months is for " + Q3MIN + "+ packs, so your box switched to Monthly.");
-      else if (r.changed && r.upOnly) toast("2nd creatine bag removed: it comes with Every 3 months.");
+      else if (r.changed && r.upOnly) toast("2nd creatine bag removed: it needs 3+ subscription packs.");
       else if (r.changed && r.added && !had) toast("Free creatine added to your box.");
       if (r.changed && !r.added && had) toast("Free creatine needs 3 or more subscription packs.");
       renderCart(r.cart); cvMount(r.cart); cuMount(r.cart); return r;
@@ -523,7 +563,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-upsell-add]"); if (!b || !UP) return;
     b.disabled = true; b.textContent = "Adding\u2026";
-    post(FF.routes.cartAdd, { items: [{ id: +UP.id, quantity: 1, selling_plan: +UP.plan, properties: { _ff_upsell: "creatine-2nd-bag" } }] })
+    getCart().then(function (c) { var sp = upPlanFor(subCount(c).plan) || UP.plan; return post(FF.routes.cartAdd, { items: [{ id: +UP.id, quantity: 1, selling_plan: +sp, properties: { _ff_upsell: "creatine-2nd-bag" } }] }); })
       .then(getCart).then(settle).then(function () { toast("2nd creatine bag added."); if (document.querySelector("[data-cart-page]")) location.reload(); })
       .catch(function () { toast("Could not add the 2nd bag. Try again."); refreshCart(); });
   });
