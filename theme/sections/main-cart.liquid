@@ -17,9 +17,13 @@
           endif
           assign has_up = false
           assign q_free = false
+          assign any_free = false
           for item in cart.items
             if up.id and item.product_id == up.id and item.selling_plan_allocation
               assign has_up = true
+            endif
+            if cp.id and item.product_id == cp.id and item.selling_plan_allocation and item.properties._ff_gift != blank
+              assign any_free = true
             endif
             if cp.id and item.product_id == cp.id and item.selling_plan_allocation
               assign spn = item.selling_plan_allocation.selling_plan.name | downcase
@@ -56,7 +60,7 @@
           {%- if settings.creatine_upsell and up.id and item.product_id == up.id and item.properties._ff_upsell != blank or settings.creatine_upsell and up.id and item.product_id == up.id and item.selling_plan_allocation -%}
           <div class="cart-line cart-line--gift">
             <div class="pack">{%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: alt: '' }}{%- endif -%}</div>
-            <div><b>2nd creatine bag</b><small>Every 3 months &middot; {{ settings.creatine_upsell_pct }}% off</small><br>
+            <div><b>2nd creatine bag</b><small>{%- assign upn = item.selling_plan_allocation.selling_plan.name | downcase -%}{%- if upn contains '90' or upn contains 'quarter' -%}Every 3 months{%- else -%}Monthly{%- endif %} &middot; {{ settings.creatine_upsell_pct }}% off</small><br>
               <label class="sr" for="q-{{ forloop.index }}">Quantity</label>
               <input id="q-{{ forloop.index }}" class="num" type="number" name="updates[]" value="{{ item.quantity }}" min="0" max="1" style="width:72px;height:40px;margin-top:6px">
             </div>
@@ -93,10 +97,10 @@
             <div class="cart-line__price">{%- if lbefore > item.final_line_price -%}<s>{{ lbefore | money }}</s>{%- endif -%}{{ item.final_line_price | money }}{%- if lsave > 0 -%}<span class="save-tag">You save {{ lsave | money }}</span>{%- endif -%}</div>
           </div>
         {%- endfor -%}
-        {%- if settings.creatine_upsell and q_free and has_up == false and up.first_available_variant -%}
+        {%- if settings.creatine_upsell and any_free and has_up == false and up.first_available_variant -%}
           {%- assign up_now = 100 | minus: settings.creatine_upsell_pct | times: up.first_available_variant.price | divided_by: 100 -%}
           <div class="upsell">
-            <div><b>Add a 2nd creatine bag, {{ settings.creatine_upsell_pct }}% off</b><small>One pouch is 45 servings. A 2nd bag covers your full 90 days, every 3 months.</small></div>
+            <div><b>Add a 2nd creatine bag, {{ settings.creatine_upsell_pct }}% off</b><small>{%- if q_free -%}One pouch is 45 servings. A 2nd bag covers your full 90 days, every 3 months.{%- else -%}Double up on creatine: a 2nd pouch at {{ settings.creatine_upsell_pct }}% off with every delivery.{%- endif -%}</small></div>
             <button type="button" class="btn btn--ghost upsell__btn" data-upsell-add>Add <s>{{ up.first_available_variant.price | money }}</s> {{ up_now | money }}</button>
           </div>
         {%- endif -%}
